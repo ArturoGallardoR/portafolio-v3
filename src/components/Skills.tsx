@@ -1,5 +1,6 @@
 import { useLang } from "../i18n";
 import { Reveal } from "./Reveal";
+import { engine } from "../particles/engine";
 
 export function Skills() {
   const { t } = useLang();
@@ -15,7 +16,12 @@ export function Skills() {
         <div className="skills-grid">
           {t.skills.groups.map((g, i) => (
             <Reveal key={g.title} delay={(i % 3) * 0.08}>
-              <div className="skill-group">
+              <div
+                className="skill-group"
+                data-hover
+                onMouseEnter={() => engine.highlightSwarm(i)}
+                onMouseLeave={() => engine.highlightSwarm(-1)}
+              >
                 <div className="skill-group-title">{g.title}</div>
                 <div className="skill-tags">
                   {g.skills.map((s) => (

@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { useLang } from "../i18n";
 import { Reveal } from "./Reveal";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { engine } from "../particles/engine";
 import type { Project } from "../content";
 
 function Arrow({ className }: { className?: string }) {
@@ -51,7 +52,12 @@ function ProjectRow({
         className="project-toggle"
         aria-expanded={isOpen}
         aria-controls={`panel-${p.id}`}
-        onClick={onToggle}
+        onClick={() => {
+          onToggle();
+          if (!isOpen) engine.pulse(0.4);
+        }}
+        onMouseEnter={() => engine.setFocusSlot(Number(p.index) - 1)}
+        onMouseLeave={() => engine.setFocusSlot(null)}
         data-hover
       >
         <span className="project-index">{p.index}</span>

@@ -1,5 +1,6 @@
 import { useLang } from "../i18n";
 import { Reveal } from "./Reveal";
+import { engine } from "../particles/engine";
 
 function Arrow() {
   return (
@@ -37,7 +38,7 @@ export function Contact() {
 
         <Reveal delay={0.25}>
           <div className="channels">
-            {t.contact.channels.map((c) => (
+            {t.contact.channels.map((c, i) => (
               <a
                 key={c.label}
                 className="channel"
@@ -45,6 +46,11 @@ export function Contact() {
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
                 data-hover
+                onMouseEnter={() => {
+                  engine.setFocusSlot(i);
+                  engine.pulse(0.22);
+                }}
+                onMouseLeave={() => engine.setFocusSlot(null)}
               >
                 <span className="channel-label">{c.label}</span>
                 <span className="channel-value">{c.value}</span>

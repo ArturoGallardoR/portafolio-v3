@@ -1,19 +1,24 @@
 ---
 name: Portafolio — Arturo Gallardo
-description: AI-First Technology Builder portfolio in a minimalist architecture-studio register with a single cyan accent.
+description: AI-First Technology Builder portfolio — Particle Worlds: a single persistent WebGL field morphs through seven chromatic chapters on deep-graphite grounds.
 colors:
-  paper: "#f2f1ee"
-  paper-2: "#eae8e2"
-  ink: "#111110"
-  ink-soft: "#56554f"
-  line: "#d8d5cd"
-  dark: "#0e0e0c"
-  dark-2: "#151512"
-  paper-on-dark: "#f2f1ee"
-  ink-soft-dark: "#a5a49c"
-  line-dark: "rgba(242, 241, 238, 0.16)"
-  accent: "#00c8e0"
-  accent-ink: "#00707f"
+  bg: "#0b0b0a"
+  bg-2: "rgba(255,255,255,0.03)"
+  bg-deep: "rgba(5,5,4,0.55)"
+  ink: "#f2f1ee"
+  ink-soft: "#a5a49c"
+  line: "rgba(242,241,238,0.13)"
+  # world accents — one drives commerce at a time via --accent
+  hero: "#45E6FF"
+  about: "#4D7CFE"
+  projects: "#9B7BFF"
+  pipeline: "#39E6A0"
+  experience: "#FFB454"
+  skills: "#FF6EB6"
+  contact: "#FF665C"
+  # derived per world in the engine
+  accent-soft: "rgba(var(--accent-rgb), 0.10)"
+  accent-bright: "color-mix(in srgb, var(--accent) 74%, white)"
 typography:
   display:
     fontFamily: '"Clash Display", "Inter", system-ui, sans-serif'
@@ -47,118 +52,151 @@ spacing:
   gap-lg: "clamp(2.5rem, 6vh, 4rem)"
 ---
 
-# Design System: Portafolio — Arturo Gallardo
+# Design System: Portafolio — Arturo Gallardo · Particle Worlds
 
 ## Overview
 
-**Creative North Star: "The Architectural Register"** — a portfolio as a calm, monumental machine: the aesthetic of an Italian architecture studio applied to an AI-first technology builder. The user pinned the world: minimalist, very dynamic, elegant animations; grays, whites and blacks with one standout cyan accent; explicitly inspired by tecnoarreda.it.
+**Creative North Star: "Particle Worlds"** — the portfolio as one continuous digital universe. A single persistent WebGL particle field is the narrative spine: as the visitor scrolls the trajectory, the same population of particles morphs between seven chromatic chapters, each with its own color, physics, formation and interaction. The result is sophisticated, technological, cinematic and premium — never a template, never `particles.js`.
 
-The page is quiet by default — paper-white surfaces, 1px hairlines, huge Clash Display type — so that a handful of authored moments (the mask-revealed name, the infinite marquee, the Remotion pipeline diagram, the counting metrics, the curtain preloader) feel like deliberate events rather than decoration. Structure is drawn with lines and scale, never cards: no boxes nested in boxes, no drop shadows, no gradient text. Depth comes from tonal bands — a light gray section, two near-black bands (pipeline and contact) — and from motion.
+The page lives on deep-graphite grounds (`#0b0b0a`) so the field reads. Monumental Clash Display type and hairline structure still carry the architecture-studio register (solid + outlined name, generous rhythm, no cards), but color now enters through the field: 85–90% neutral, 10–15% world color. The interface tint follows the field via a runtime-animated CSS custom property (`--accent`).
 
 **Key Characteristics:**
-- Monumental display type (up to ~12.5rem) with extreme negative tracking, solid and outlined (text-stroke) lines mixed in the same headline.
-- One cyan accent (`#00c8e0`) reserved for status, data, lines, and active states; a darker teal (`#00707f`) carries cyan meaning wherever text must stay readable on paper.
-- Structure via hairlines and rhythm: border-top rules between every list row, generous section padding, no cards.
-- Two dark bands for drama; everything else lives on paper.
-- Motion as material: mask reveals, a traveling-dot pipeline animation (Remotion), counting metrics, an infinite marquee — each authored once, not scattered.
+- Deep graphite ground; paper-colored ink (`#f2f1ee`); hairlines at `rgba(242,241,238,0.13)`.
+- One world color at a time; during transitions the previous and next colors briefly mix while the field, its turbulence, formation and camera all interpolate over 0.8–1.8s.
+- Monumental display type (up to ~12.5rem) with extreme negative tracking; the outline second line lets particles show through.
+- Particle field on GPU (BufferGeometry + GLSL): dual position buffers, `uMorph`, curl-noise curl, procedural streams, orbital swarm, vortex — one draw call, `pointer-events: none`, `decorative` for a11y.
+- A handful of authored interactions (magnetic hero, constellation activation, cluster attraction, data-stream flow, trajectory pulses, swarm highlight, convergence) — each restrained, each telling something about the chapter.
 
 ## Colors
 
-Paper-white and warm-gray grounds carry near-black ink; the single cyan accent is the only hue on the page.
+### The Seven Worlds
 
-### Primary
-- **Signal Cyan** (`#00c8e0`): the only accent. Use for status dots, animated lines, the pipeline diagram, metric numerals on dark, hover emphasis, focus cues on dark surfaces. Never as body text on paper (contrast ≈ 1.9:1).
-- **Readable Teal** (`#00707f`): cyan for text on paper (≥ 4.5:1). Use for the role-line highlight, project metrics, outcome values, section counts, list markers.
+| Chapter | Accent | Role |
+|---|---|---|
+| Hero — Nebula | `#45E6FF` Electric Cyan | thousands of suspended particles as a data-nebulosa |
+| About — Constellation | `#4D7CFE` Deep Electric Blue | clustered nodes + a hairline web; knowledge network |
+| Selected Work — Clusters | `#9B7BFF` Electric Violet | orbitando clusters; morphs between nodal/flow/grid/swarm on hover |
+| Pipeline — Data Flow | `#39E6A0` Signal Green | directional streams along spline lanes; reinforces the Remotion diagram |
+| Experience — Trajectory | `#FFB454` Warm Amber | vertical temporal trails; milestone pulses |
+| Capabilities — Swarm | `#FF6EB6` Electric Magenta | six flocking sub-swarms; hover highlights a family |
+| Contact — Convergence | `#FF665C` Warm Coral/Red | slow vortex halo; hovered channel attracts the field |
+| Footer — Dissolve | coral ghost | scattered motes, near-transparent |
+
+All world colors meet ≥ 4.5:1 on the graphite ground for large/mono text; UI labels that need extra contrast use `--accent-bright` (`color-mix` toward white).
 
 ### Neutral
-- **Paper** (`#f2f1ee`): default ground.
-- **Paper Deep** (`#eae8e2`): alternate light band (skills section).
-- **Ink** (`#111110`): primary text, solid headline lines.
-- **Ink Soft** (`#56554f`): secondary text on paper (≈ 5.9:1).
-- **Line** (`#d8d5cd`): hairlines and borders on paper.
-- **Graphite** (`#0e0e0c`): dark band ground (pipeline, contact).
-- **Graphite Lift** (`#151512`): pipeline stage panel.
-- **Paper On Dark** (`#f2f1ee`): text on dark bands.
-- **Ink Soft On Dark** (`#a5a49c`): secondary text on dark (≈ 7.5:1).
-- **Line On Dark** (`rgba(242,241,238,0.16)`): hairlines on dark.
+
+- **Graphite** (`#0b0b0a`): ground. Body bg; canvas is fixed behind content so the field reads everywhere.
+- **Band Light** (`rgba(255,255,255,0.03)`): skills alternate band — translucent so particles show through.
+- **Band Deep** (`rgba(5,5,4,0.55)`): pipeline + contact — the darkest veil over the field.
+- **Ink** (`#f2f1ee`): primary text; also `--ink`. Solid headline lines in this.
+- **Ink Soft** (`#a5a49c`): secondary text (≈ 7.5:1 on graphite).
+- **Line** (`rgba(242,241,238,0.13)`): hairlines.
+- **Line Dark** (`rgba(242,241,238,0.16)`): pipeline/contact/ footer dividers.
 
 ### Named Rules
-**The Single Accent Rule.** Cyan is the only hue, ever. It is spent on status, data, lines, and active states — never on whole sections and never as a decorative wash over content. Its rarity is the point.
+
+**The Chromatic World Rule** (replaces *The Single Accent Rule*). The interface is monochrome by default, but each chapter owns one accent. Only `neutral palette + current world color` is on screen at once. During transitions the previous and next colors may briefly co-exist. Never show five hues competing. The accent is spent on the field, small graphic details, and state — never as a full-section wash.
 
 ## Typography
 
-**Display Font:** Clash Display (fallback Inter, system-ui) — a geometric grotesk with a cold, technical-but-elegant character; the architecture-poster voice.
-**Body Font:** Inter (system-ui).
-**Label/Mono Font:** Fragment Mono — reserved for data, coordinates, labels, and measurement.
+**Display Font:** Clash Display (fallback Inter, system-ui) — geometric, cold, elegant; the poster voice.
+**Body Font:** Inter.
+**Label/Mono Font:** Fragment Mono — data, coordinates, labels.
 
-**Character:** Monumental display set tight and high-contrast against a quiet, workhorse body. The pairing reads "blueprint meets studio".
+**Character:** Monumental display tight against a workhorse body; the pairing still reads "blueprint meets studio".
 
 ### Hierarchy
-- **Display** (Clash 600, `clamp(3.4rem, 13.5vw, 12.5rem)`, lh 0.92, ls -0.03em): hero name only. Solid first line, outlined second line with a cyan dot.
-- **Headline** (Clash 600, `clamp(2.2rem, 5.5vw, 4.5rem)`, lh 1, ls -0.02em): section headings (About, Selected Work, Experience, Capabilities, contact lines). Uppercase, stand alone — no eyebrow above them.
-- **Title** (Clash 500–600, `clamp(1.05rem, 2.2vw, 1.6rem)`): role line, project titles, channel values, outcome values.
-- **Body** (Inter 400, 1rem, lh 1.6): statements, descriptions, bullets. Measure kept at 56–62ch.
-- **Label** (Fragment Mono 400, 0.72–0.8rem, ls 0.1–0.2em, uppercase): meta columns, section counts, fact labels, chip text, coordinates, footer.
+- **Display** (Clash 600, `clamp(3.4rem, 13.5vw, 12.5rem)`, lh 0.92, ls -0.03em): hero name. Solid first line, outlined second line with a world-colored dot. The outline's transparent fill lets the field show through.
+- **Headline** (Clash 600, `clamp(2.2rem, 5.5vw, 4.5rem)`, lh 1, ls -0.02em): section headings, contact lines. Uppercase.
+- **Title** (Clash 500–600, `clamp(1.05rem, 2.2vw, 1.6rem)`): role line, project titles, channel values.
+- **Body** (Inter 400, 1rem, lh 1.6): statements, descriptions, bullets. 56–62ch.
+- **Label** (Fragment Mono 400, 0.72–0.8rem, ls 0.1–0.2em, uppercase): meta columns, section counts, chips, coordinates, footer.
 
 ### Named Rules
-**The Tracking Floor Rule.** Display tracking never goes below -0.03em. Below that the geometric grotesk collapses.
+
+**The Tracking Floor Rule.** Display tracking never below -0.03em.
 
 ## Layout
 
-Full-bleed sections with a wide gutter (`clamp(1.25rem, 4vw, 4rem)`, container max-width 1600px, centered). Vertical rhythm is `clamp(5rem, 12vh, 9rem)` per section — more space above a heading than below it. Structure is drawn with 1px border-top hairlines between rows (projects, experience, channels, facts, metrics). Breakpoints: 1020px (nav collapses to overlay menu, grids go 2-col) and 760px (single column, hero meta hides, pipeline diagram becomes the vertical Remotion variant, channels stack).
+Full-bleed sections with a wide gutter (`clamp(1.25rem, 4vw, 4rem)`, max-width 1600px). Vertical rhythm `clamp(5rem, 12vh, 9rem)` — more space above a heading than below. Structure drawn with 1px hairlines. Breakpoints 1020px (nav collapses, grids 2-col) and 760px (single column, pipeline diagram vertical, channels stacked). The particle canvas is `position: fixed; inset: 0; z-index: 0; pointer-events: none;` behind `main`/`footer` (`z-index: 1`).
 
 ## Elevation & Depth
 
-No shadows. Depth is conveyed by tonal layering (paper → paper-deep → graphite bands) and by motion (reveals, parallax, the traveling dot). The only glow-like effects are status pulse rings and the pipeline dot's motion halo — both are state, not elevation.
+No shadows. Depth comes from the field itself: perspective camera, z distribution, scale-by-depth, parallax on pointer, curl-driven drift, and depth-faded opacity. Surfaces stay translucent so the field reads; band veils are the only tonal layering. `prefers-reduced-motion` calms turbulence, streaks and pointer response — it keeps colors and legibility, not a blank fallback.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Surfaces are flat. There are no drop shadows and no card containers; a border is a 1px hairline, never a box.
+
+**The Flat-By-Default Rule.** Surfaces are flat; no drop shadows; borders are 1px hairlines.
 
 ## Shapes
 
-Architectural squareness: radius 0 for sections, panels, and rows. Radius is reserved for small controls and data: pills (999px) for the language toggle and chips, one circle for the back-to-top button and status dots. Icons are authored 1.4px-stroke SVGs in a single hairline grammar (arrows, diamonds, chevrons).
+Architectural squareness (radius 0 for sections, panels, rows). Radius reserved for pills (999px: language toggle, chips) and circles (back-to-top, status dots, hero/contact dots). Icons are 1.4px-stroke hairline SVGs.
+
+## Particle System
+
+`src/particles/` owns the system.
+
+- `worlds.ts` — the seven `WorldConfig`s plus boot/footer; palette and section→world mapping.
+- `formations.ts` — deterministic target-position generators per formation (nebula / constellation / clusters / streams / trajectory / swarm / convergence / dissolve).
+- `shaders.ts` — vertex + fragment GLSL: dual-buffer morph, simplex curl, `uRise`/`uFlow`/`uSwirl`/`uOrbit` overlays, pointer forces, depth fade, soft additive disc.
+- `engine.ts` — singleton mutable store (no React re-renders per frame); GSAP tweens interpolate the uniform bag over 0.8–1.7s; `pointerNDC`/`velocity`/`energy` bookkeeping; `prefers-reduced-motion` and adaptive quality (`quality.ts`).
+- `Particles.tsx` — the `<Points>` (BufferGeometry + ShaderMaterial, `useFrame` writes uniforms).
+- `ConstellationLines.tsx` — hairline web only in the About world.
+- `ParticleWorld.tsx` + `Scene.tsx` — the single fixed `<Canvas>` (`three` + `@react-three/fiber`, lazy-chunked; no-WebGL falls back to quiet CSS radials).
+- `SectionWorlds.tsx` — ScrollTrigger per section drives `engine.transitionTo(id)` and the marquee velocity-bridge.
+
+No multiple canvases. No React state per frame. `three` loads only in the lazy `Scene` chunk (≈ 238 kB gzip) behind the preloader.
 
 ## Components
 
 ### Navigation
-- Fixed top bar, 72px tall; transparent at rest, paper + backdrop blur + hairline when scrolled.
-- Brand "Arturo." in Clash 600 with a teal dot; links in tracked uppercase Inter with a scaleX underline on hover.
-- Language toggle: a pill with EN/ES; the active side inverts to ink-on-paper.
-- Mobile: hamburger → full-paper overlay with stacked Clash display links and the toggle in the footer.
+
+Fixed top bar, 72px; transparent at rest, `rgba(11,11,10,0.78)` + blur + hairline when scrolled. Brand "Arturo." dot, scaleX link underline, language pill, hamburger → full overlay (blur veil). All use `--accent`. The available pulse dot follows the world color.
 
 ### Project Row (signature accordion)
-- Hairline-separated rows; hover lifts the title (translateX + teal) over a faint cyan wash.
-- Expanding case panel animated by GSAP height (never grid-template-rows — unreliable in some Chromium webviews). Inside: description + detail list (teal diamond markers) | stack chips + outcome.
+
+Hairline-separated rows; hover lifts the title toward `--accent-bright` over a faint `rgba(var(--accent-rgb), 0.05)` wash; `setFocusSlot(i)` pulls the field toward that row's world position; opening fires an energy pulse. Expanding panel animates `height` via GSAP.
 
 ### Chips
-- Square-ish pills (999px), 1px line border, Fragment Mono 0.72rem; hover: cyan border + teal text.
+
+Pill (999px), `Fragment Mono 0.72rem`; hover: `border: var(--accent)` + `--accent-bright`.
 
 ### Channel (contact rows)
-- Grid rows on dark: mono label | Clash value | arrow. Hover: teal value, rotating arrow, faint cyan wash. External links open in a new tab.
+
+Grid rows on the deep band; mono label | Clash value | arrow. Hover: `--accent-bright` value, rotating arrow, `var(--accent-wash)`. Channels hover also nudges the contact convergence focus.
 
 ### Metrics Counter
-- Fragment Mono numerals at `clamp(2.4rem, 5vw, 4.2rem)` in signal cyan on dark; count up on scroll (GSAP, once), static value under reduced motion.
+
+`Fragment Mono` numerals in `--accent`; GSAP count-up once; static under reduced motion.
 
 ### Pipeline Stage
-- Dark panel (graphite lift) with a 1px dark-line border; Remotion Player animates the LinkedIn → n8n → AI → Odoo flow (horizontal 1280×560 on desktop, vertical 560×800 under 760px) with a traveling cyan dot, node activation, and an "~8s" badge.
+
+Dark panel (`rgba(8,8,7,0.88)`) with a `var(--line-dark)` border — intentionally more opaque so the green streams reinforce rather than compete. Remotion Player animates LinkedIn → n8n → AI → Odoo (horizontal 1280×560 / vertical 560×800 < 760px) with a traveling dot; the field provides the green data-flow world behind it.
 
 ### Cursor
-- Fine-pointer devices only: 6px cyan dot + 36px ring; ring scales (GSAP) over interactive elements. Native cursor hidden via `.has-cursor`. Reduced motion and coarse pointers never get it.
+
+Fine pointers only: 6px dot on `--accent` + 36px ring `rgba(var(--accent-rgb), 0.75)`; ring scales over interactive elements; `has-cursor` hides the native pointer. Reduced motion / coarse pointers never get it. The canvas field also tracks the same pointer (world-space projection) with strength/mode per chapter.
 
 ### Preloader
-- Paper curtain with name, mono counter 000→100, hairline progress; exits with a power4 slide-up; hero animation starts as the curtain lifts. Reduced motion: brief fade.
+
+Dark graphite curtain (`--bg`) with name, mono counter `000→100` in `--accent`, hairline bar; `power4` slide-up exit; hero entrance starts as the curtain lifts. The boot particle field is collected behind it — the scattered preloader particles are the same population that becomes the hero nebula (no hard switch). Reduced motion: brief fade and `engine.reveal()` with a reduced duration.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open sections with monumental uppercase Clash Display headings that stand alone — no eyebrow labels above them.
+
+- **Do** open sections with monumental uppercase headings — no eyebrow labels.
 - **Do** draw structure with 1px hairlines and scale; more space above a heading than below.
-- **Do** spend the cyan accent on status, data, lines, and active states only.
-- **Do** animate with transform/opacity (GSAP + Lenis), and reserve Remotion for the pipeline signature.
+- **Do** let one world color dominate via the field and small tints (`--accent`, `--accent-rgb`, `--accent-bright`); keep the rest neutral.
+- **Do** animate with `transform`/`opacity` (GSAP + Lenis), R3F + shaders for the field, Remotion for the pipeline signature.
 
 ### Don't:
-- **Don't** add a second accent color, gradient text, or drop shadows.
+
+- **Don't** show multiple world hues at once (except a brief transition blend).
 - **Don't** build cards or nested boxes; rows and hairlines are the containers.
-- **Don't** use cyan as small text on paper — use the readable teal (`#00707f`).
-- **Don't** use mono as a "technical" costume; it is for data, labels, and measurement.
-- **Don't** animate `grid-template-rows` in this project's accordions — use GSAP height.
+- **Don't** use mono as costume; it is for data, labels, measurement.
+- **Don't** add glow washes, glassmorphism, or tsParticles-style random stars — every formation has a narrative.
+- **Don't** animate `grid-template-rows` in accordions — use GSAP `height`.
+- **Don't** block pointer events with the canvas layer.
+

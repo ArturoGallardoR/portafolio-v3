@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React + Vite with GSAP, Lenis, and Remotion, deployed to GitHub Pages.
+React + Vite with GSAP, Lenis, Remotion, **three.js + @react-three/fiber (single persistent WebGL field)**, deployed to GitHub Pages.
 
 Base framework inferred from the Remotion requirement (Remotion is React-only); the user explicitly named the animation stack (GSAP, Lenis, Remotion, "etc."), the highly-dynamic experience level, and the deploy target (GitHub Pages). Confirm the base framework during the build if this inference matters.
 
@@ -51,7 +51,7 @@ Confirmed content from the CV at `C:\Users\artur\Documents\cv historial\CV_Artur
 - Name: Arturo Javier Gallardo Ruvalcaba. Professional title: AI-First Technology Builder & Automation Engineer.
 - Contact: arturogallardojr@hotmail.com · (+52) 33 3958 2488 · Guadalajara, Jalisco, Mexico.
 - GitHub: ArturoGallardoR. LinkedIn: https://www.linkedin.com/in/arturo-javier-gallardo-ruvalcaba/.
-- Binding visual direction (user, August 2026, recorded without expansion): minimalist design, very dynamic, elegant animations; palette of grays, whites, and blacks with a standout accent color like light blue/cyan; explicitly inspired by https://www.tecnoarreda.it/.
+- Binding visual direction (user, August 2026, recorded without expansion): minimalist design, very dynamic, elegant animations; palette of grays, whites, and blacks with a standout accent color like light blue/cyan; explicitly inspired by https://www.tecnoarreda.it/. **Superseded Aug 2026 by Particle Worlds** (user-pinned; see DESIGN.md): deep-graphite grounds, *seven* world accents (cyan/blue/violet/green/amber/magenta/coral), each chapter's formation/physics/movement and their cinematographic interpolations carry the narration — one persistent WebGL field, not per-section canvases; the interface tint follows via `--accent`.
 - Positioning commitment: oriented to employers and clients; the trajectory is told especially through the most recent role's achievements in AI, automations, and implementations — highly oriented to enterprise/business solutions.
 - Binding experience constraint (recorded, not expanded): Awwwards-winning-level dynamism with GSAP, Lenis, Remotion, etc.
 
